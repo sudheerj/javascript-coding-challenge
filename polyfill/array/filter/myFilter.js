@@ -1,16 +1,14 @@
 Array.prototype.myFilter = function(callbackFunc, thisArg) {
-    if(typeof callbackFunc !== 'function' || !callbackFunc.call || !callbackFunc.apply) {
-        throw new TypeError('Callback must be a function');
+    if(typeof callbackFunc !== 'function') {
+        throw new TypeError(`${callbackFunc} must be a function`);
     }
 
     const result = [];
-    let i = 0;
 
-    while(i < this.length) {
+    for(i = 0; i < this.length; i++) {
         if(Object.hasOwn(this, i) && callbackFunc.call(thisArg, this[i], i, this)) {
             result.push(this[i]);
         }
-        i++;
     }
 
     return result;

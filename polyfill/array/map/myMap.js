@@ -1,20 +1,17 @@
 Array.prototype.myMap = function(callbackFunc, thisArg) {
-    if(typeof callbackFunc !== 'function' || !callbackFunc.call || !callbackFunc.apply) {
-        throw new TypeError('Callback must be a function');
+    if(typeof callbackFunc !== 'function') {
+        throw new TypeError(`${callbackFunc} must be a function`);
     }
 
-    const length = this.length;
-    const A = new Array(length);
-    let i = 0;
-
-    while(i < length) {
+    const result = new Array(this.length);
+    
+    for(let i = 0; i < this.length; i++) {
         if(Object.hasOwn(this, i)) {
-            A[i] = callbackFunc.call(thisArg, this[i], i, this);
+            result[i] = callbackFunc.call(thisArg, this[i], i, this); // array.myMap(callbackFn(element, index, array), thisArg);
         }
-        i++;
     }
 
-    return A;
+    return result;
 }
 
 // 1. Identity function

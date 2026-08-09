@@ -1,4 +1,8 @@
 Function.prototype.myCall = function(thisArg, ...args) {
+    if (typeof this !== 'function') {
+        throw new TypeError('Call must be called on a function');
+    }
+
     // Properly handle null/undefined as globalThis, and convert primitives to objects
     thisArg = (thisArg === null || thisArg === undefined) ? globalThis : Object(thisArg);
 
@@ -16,13 +20,19 @@ Function.prototype.myCall = function(thisArg, ...args) {
 }
 
 Function.prototype.myCall1 = function(thisArg, ...args) {
+    if (typeof this !== 'function') {
+        throw new TypeError('Call must be called on a function');
+    }
+
     // Properly handle null/undefined as globalThis, and convert primitives to objects
     thisArg = (thisArg === null || thisArg === undefined) ? globalThis : Object(thisArg);
 
     const uniqueId = Symbol('fn');
     Object.defineProperty(thisArg, uniqueId, {
+        value: this,
         enumerable: false,
-        value: this
+        configurable: true,
+        writable: true
     });
 
     let result;
@@ -36,10 +46,18 @@ Function.prototype.myCall1 = function(thisArg, ...args) {
 }
 
 Function.prototype.myCall2 = function(thisArg, ...args) {
+    if (typeof this !== 'function') {
+        throw new TypeError('Bind must be called on a function');
+    }
+
     return this.apply(thisArg, [...args]);
 }
 
 Function.prototype.myCall3 = function(thisArg, ...args) {
+    if (typeof this !== 'function') {
+        throw new TypeError('Bind must be called on a function');
+    }
+
     return this.bind(thisArg, ...args)();
 }
 

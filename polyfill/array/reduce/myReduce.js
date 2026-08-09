@@ -1,22 +1,21 @@
 Array.prototype.myReduce = function(callbackFunc, initialValue) {
-    const hasNoInitialValue = initialValue === undefined;
-    const length = this.length;
     if(typeof callbackFunc !== 'function') {
         throw new TypeError('Callback must be a function');
     }
 
-    if(hasNoInitialValue && length === 0) {
+    const hasInitialValue = arguments.length >= 2;
+
+    if(!hasInitialValue && this.length === 0) {
         throw new TypeError('Reduce of empty array with no initial value');
     }
 
-    let acc = hasNoInitialValue ? this[0] : initialValue;
-    let i = hasNoInitialValue ? 1 : 0;
+    let acc = hasInitialValue ? initialValue : this[0];
+    const startIndex = hasInitialValue ? 0 : 1;
 
-    while(i < length) {
+    for(let i = startIndex;  i < length; i++) {
         if(Object.hasOwn(this, i)) {
             acc = callbackFunc(acc, this[i], i, this);
         }
-        i++;
     }
 
     return acc;
