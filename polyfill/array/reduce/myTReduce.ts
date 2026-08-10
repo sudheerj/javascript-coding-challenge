@@ -1,5 +1,6 @@
 declare global {
     interface Array<T> {
+        //No initial value
         myTReduce(
             callbackFn: (
                 accumulator: T,
@@ -7,8 +8,8 @@ declare global {
                 index: number,
                 array: T[]
             ) => T,
-            initialValue?: T
         ): T;
+        //Has initial value
         myTReduce<U>(
             callbackFn: (
                 accumulator: U,
@@ -16,7 +17,7 @@ declare global {
                 index: number,
                 array: T[]
             ) => U,
-            initialValue?: U
+            initialValue: U
         ): U;
     }
 }
@@ -32,19 +33,23 @@ Array.prototype.myTReduce = function<T, U>(
 
     const hasInitialValue = arguments.length >= 2;
 
-    if(!hasInitialValue && this.length ==0) {
-        throw new TypeError("Reduce of empty array with no initial value");
-    }
-
     let accumulator : U;
-    let startIndex;
+    let startIndex = 0;
 
     if(hasInitialValue) {
         accumulator = initialValue as U;
-        startIndex = 0;
     } else {
-        accumulator = this[0] as unknown as U;
-        startIndex = 1;
+        //find first non-hole element
+        while(startIndex < this.length && !Object.hasOwn(this, startIndex)) {
+            startIndex++;
+        }
+
+        if(startIndex == this.length) {
+            throw new TypeError("Reduce of empty array with no initial value");
+        }
+
+        accumulator = this[startIndex] as unknown as U;
+        startIndex++;
     }
 
     for(let i=startIndex; i<this.length; i++) {
