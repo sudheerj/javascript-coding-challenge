@@ -1,24 +1,35 @@
 Array.prototype.myReduce = function(callbackFunc, initialValue) {
     if(typeof callbackFunc !== 'function') {
-        throw new TypeError('Callback must be a function');
+        throw new TypeError(`${callbackFunc} must be a function`);
     }
 
     const hasInitialValue = arguments.length >= 2;
 
-    if(!hasInitialValue && this.length === 0) {
-        throw new TypeError('Reduce of empty array with no initial value');
+    let accumulator;
+    let startIndex = 0;
+
+    if(hasInitialValue) {
+        accumulator = initialValue;
+    } else {
+        while(startIndex < this.length && !Object.hasOwn(this, startIndex)) {
+            startIndex++;
+        }
+
+        if(startIndex === this.length) {
+            throw new TypeError('Reduce of empty array with no initial value');
+        }
+
+        accumulator = this[startIndex];
+        startIndex++;
     }
 
-    let acc = hasInitialValue ? initialValue : this[0];
-    const startIndex = hasInitialValue ? 0 : 1;
-
-    for(let i = startIndex;  i < length; i++) {
+    for(let i = startIndex;  i < this.length; i++) {
         if(Object.hasOwn(this, i)) {
-            acc = callbackFunc(acc, this[i], i, this);
+            accumulator = callbackFunc(accumulator, this[i], i, this);
         }
     }
 
-    return acc;
+    return accumulator;
 }
 
 // 1. Sum all numbers (no initial value)

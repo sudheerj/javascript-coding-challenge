@@ -63,7 +63,7 @@ Function.prototype.myBind1 = function(thisArg, ...args){
 }
 
 Function.prototype.myBind2 = function(thisArg, ...args){
-    if (typeof originalFunc !== 'function') {
+    if (typeof this !== 'function') {
         throw new TypeError('Bind must be called on a function');
     }
 

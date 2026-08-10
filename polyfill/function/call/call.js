@@ -50,7 +50,7 @@ Function.prototype.myCall2 = function(thisArg, ...args) {
         throw new TypeError('Bind must be called on a function');
     }
 
-    return this.apply(thisArg, [...args]);
+    return this.apply(thisArg, args);
 }
 
 Function.prototype.myCall3 = function(thisArg, ...args) {
