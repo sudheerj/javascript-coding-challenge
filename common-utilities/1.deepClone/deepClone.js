@@ -12,10 +12,8 @@ function deepClone1(value){
 
     //Handle object types
     let objCopy = {};
-    for (const key in value) {
-        if(value.hasOwnProperty(key)) {
-            objCopy[key] = deepClone1(value[key]);
-        }
+    for (const key of Object.keys(value)) {
+        objCopy[key] = deepClone1(value[key]);
     }
 
     return objCopy;

@@ -11,6 +11,7 @@ function deepClone2(inputVal){
 }
 
 function deepCloneWithCache(inputVal, cache) {
+    //Primitives and null
     if(isNonObject(inputVal)) {
         return inputVal;
     }
@@ -26,28 +27,43 @@ function deepCloneWithCache(inputVal, cache) {
         case 'set':
             cloned = new Set();
             cache.set(inputVal, cloned);
-            inputVal.forEach(item => cloned.add(deepCloneWithCache(item, cache)));
+            for(const item of inputVal) {
+                cloned.add(deepCloneWithCache(item, cache))
+            }
             break;
         case 'map':
             cloned = new Map();
             cache.set(inputVal, cloned);
-            inputVal.forEach((val, key) => cloned.set(deepCloneWithCache(key, cache), deepCloneWithCache(val, cache)));
+            for(const [key, val] of inputVal) {
+                cloned.set(deepCloneWithCache(key, cache), deepCloneWithCache(val, cache))
+            }
             break;
         case 'array':
+            cloned = [];
             cache.set(inputVal, cloned);
-            cloned = inputVal.map(item => deepCloneWithCache(item, cache));
+            for(const item of inputVal) {
+                cloned.push(deepCloneWithCache(item, cache));
+            }
             break;
         case 'date':
             cloned = new Date(inputVal.getTime());
+            cache.set(inputVal, cloned);
             break;
         case 'regex':
             cloned = new RegExp(inputVal.source, inputVal.flags);
+            cloned.lastIndex = inputVal.lastIndex;
+            cache.set(inputVal, cloned);
             break;
         default: 
             cloned = Object.create(Object.getPrototypeOf(inputVal));
             cache.set(inputVal, cloned);
             for (const key of Reflect.ownKeys(inputVal)) {
                 const desc = Object.getOwnPropertyDescriptor(inputVal, key);
+
+                if(!desc) {
+                    continue;
+                }
+                
                 if(desc.get || desc.set) {
                     Object.defineProperty(cloned, key, desc);
                 } else {
