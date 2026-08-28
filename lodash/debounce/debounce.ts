@@ -1,4 +1,4 @@
-function debounce<T extends (...args: any[]) => void>(
+function debounceT<T extends (...args: any[]) => void>(
     func: T,
     wait = 0
 ) {
@@ -15,14 +15,14 @@ function debounce<T extends (...args: any[]) => void>(
     }
 }
 
-let counter = 0;
-function increment(): void {
-    counter++;
-    console.log(counter);
+let counterT = 0;
+function incrementT(): void {
+    counterT++;
+    console.log(counterT);
 }
 
-const debouncedCounter = debounce(increment, 100);
-setTimeout(() => debouncedCounter(), 50);
-setTimeout(() => debouncedCounter(), 100);
-setTimeout(() => debouncedCounter(), 200);
-setTimeout(() => debouncedCounter(), 300);
+const debouncedCounterT = debounceT(incrementT, 100);
+setTimeout(() => debouncedCounterT(), 50);
+setTimeout(() => debouncedCounterT(), 100);
+setTimeout(() => debouncedCounterT(), 200);
+setTimeout(() => debouncedCounterT(), 300);
